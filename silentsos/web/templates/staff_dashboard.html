@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Alerts{% endblock %}
+{% block nav %}{% include "staff_nav.html" %}{% endblock %}
+{% block content %}
+<section class="card wide">
+  <h1>Alerts <span id="count" class="badge"></span></h1>
+  <p class="hint">An alert means the system noticed signs that a person may be under pressure. It is not proof.
+  Review the clip (everyone except the user is blurred), then decide. Nobody is called automatically.</p>
+  <div class="tabs">
+    <button class="tab" data-status="pending">Needs review</button>
+    <button class="tab" data-status="confirmed">Confirmed</button>
+    <button class="tab" data-status="false_alarm">False alarms</button>
+    <button class="tab" data-status="all">All alerts</button>
+    <label class="check"><input type="checkbox" id="low"> Also show LOW (second person only, logged, no alert)</label>
+  </div>
+  <table id="tbl">
+    <thead><tr><th>Time</th><th>User</th><th>Risk</th><th>Reasons</th><th>Clip</th><th>Review</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p id="empty" class="hint" hidden>Nothing here.</p>
+</section>
+<dialog id="player">
+  <img id="frame" alt="Clip">
+  <p><span id="pmsg" class="hint"></span> <button id="replay">Replay</button> <button id="close" class="link">Close</button></p>
+</dialog>
+{% endblock %}
+{% block scripts %}<script src="/static/dashboard.js"></script>{% endblock %}
