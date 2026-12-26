@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SilentSOS still</title>
+<style>html,body{margin:0;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="960" height="720"></canvas><pre id="box"></pre>
+<script src="../../website/assets/js/scan.js"></script>
+<script>
+// The privacy before/after picture: the user, and a second person close behind.
+{ const ctx = document.getElementById("c").getContext("2d");
+  const r = Scan.view(ctx, 960, 720, { second: { alpha: 1, x: 0.75, scale: 0.95 } });
+  document.getElementById("box").textContent = JSON.stringify({ me: r.me.box.map(Math.round), second: r.second.box.map(Math.round) }); }
+</script></body></html>
