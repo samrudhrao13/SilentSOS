@@ -1,6 +1,6 @@
 import numpy as np
 
-from silentsos.logic.matching import identify, majority, user_score
+from quietsos.logic.matching import identify, majority, user_score
 
 
 def unit(seed):

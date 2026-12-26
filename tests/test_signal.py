@@ -2,8 +2,8 @@ import random
 
 import pytest
 
-from silentsos import config
-from silentsos.logic.signal import Sample, classify, detect_signal
+from quietsos import config
+from quietsos.logic.signal import Sample, classify, detect_signal
 
 HZ = 20
 # amplitude of a clear move, well past the "on" thresholds

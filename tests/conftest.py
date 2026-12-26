@@ -4,9 +4,9 @@ import numpy as np
 import pytest
 from cryptography.fernet import Fernet
 
-from silentsos.storage.crypto import Crypto
-from silentsos.storage.db import Database
-from silentsos.vision.detector import Face
+from quietsos.storage.crypto import Crypto
+from quietsos.storage.db import Database
+from quietsos.vision.detector import Face
 
 
 @pytest.fixture

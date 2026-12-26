@@ -2,9 +2,9 @@ import pytest
 from fastapi.testclient import TestClient
 
 from scripts.create_staff import create_staff
-from silentsos.pipeline import Engine
-from silentsos.web.app import create_app
-from silentsos.web.auth import LoginGuard, hash_password, verify_password
+from quietsos.pipeline import Engine
+from quietsos.web.app import create_app
+from quietsos.web.auth import LoginGuard, hash_password, verify_password
 
 from .conftest import FakeCamera, FakeDetector, FakeRecogniser
 

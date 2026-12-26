@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 from cryptography.fernet import Fernet
 
-from silentsos.storage.crypto import Crypto
+from quietsos.storage.crypto import Crypto
 
 
 def emb(seed):

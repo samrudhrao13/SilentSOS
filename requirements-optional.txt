@@ -1,4 +1,4 @@
 # Optional. Not used by default.
 # On this PC Windows Application Control blocked MediaPipe's library file, so head pose
-# is computed from YuNet landmarks instead (silentsos/vision/head_pose.py).
+# is computed from YuNet landmarks instead (quietsos/vision/head_pose.py).
 mediapipe==0.10.35

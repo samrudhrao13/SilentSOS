@@ -1,4 +1,4 @@
-# SilentSOS: 3-minute demo script
+# QuietSOS: 3-minute walkthrough script
 
 Use two people: a **volunteer** (who has consented) and a **helper**. Two browser windows: user screen (`/`) and staff (`/staff`). Do a dry run first.
 

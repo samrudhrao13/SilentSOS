@@ -27,7 +27,7 @@ def test_prototype_disclaimers_present():
 
 
 def test_video_files_exist_and_are_real():
-    for name in ("silentsos-demo.mp4", "poster.png", "captions.vtt"):
+    for name in ("quietsos-film.mp4", "poster.png", "captions.vtt"):
         assert (SITE / "assets" / "video" / name).stat().st_size > (500 if name.endswith(".vtt") else 50_000), name
 
 

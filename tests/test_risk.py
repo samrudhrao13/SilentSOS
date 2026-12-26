@@ -1,6 +1,6 @@
 import pytest
 
-from silentsos.logic.risk import Risk, assess, is_alert
+from quietsos.logic.risk import Risk, assess, is_alert
 
 
 @pytest.mark.parametrize("signal,second,level,alert", [

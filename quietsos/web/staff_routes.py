@@ -215,4 +215,4 @@ async def trials_csv(request: Request):
     for tr in reversed(request.app.state.db.list_trials()):
         w.writerow([tr[c] for c in cols])
     return Response(buf.getvalue(), media_type="text/csv",
-                    headers={"Content-Disposition": "attachment; filename=silentsos_trials.csv"})
+                    headers={"Content-Disposition": "attachment; filename=quietsos_trials.csv"})

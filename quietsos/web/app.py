@@ -26,11 +26,11 @@ ALIASES = {
 
 
 def create_app(engine, db, secret_key: str | None = None) -> FastAPI:
-    app = FastAPI(title="SilentSOS", docs_url=None, redoc_url=None, openapi_url=None)
+    app = FastAPI(title="QuietSOS", docs_url=None, redoc_url=None, openapi_url=None)
     app.add_middleware(
         SessionMiddleware,
         secret_key=secret_key or secrets.token_urlsafe(32),  # new key each start = staff log in again
-        session_cookie="silentsos_staff",
+        session_cookie="quietsos_staff",
         max_age=config.SESSION_HOURS * 3600,
         same_site="strict",
         https_only=False,  # local demo over http://127.0.0.1

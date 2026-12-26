@@ -1,6 +1,6 @@
 import pytest
 
-from silentsos.logic.signal import validate_sequence
+from quietsos.logic.signal import validate_sequence
 
 
 def test_valid_sequences():

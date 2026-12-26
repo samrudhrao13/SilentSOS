@@ -9,10 +9,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from silentsos import config  # noqa: E402
-from silentsos.storage.crypto import Crypto  # noqa: E402
-from silentsos.storage.db import Database  # noqa: E402
-from silentsos.web.auth import hash_password  # noqa: E402
+from quietsos import config  # noqa: E402
+from quietsos.storage.crypto import Crypto  # noqa: E402
+from quietsos.storage.db import Database  # noqa: E402
+from quietsos.web.auth import hash_password  # noqa: E402
 
 
 def create_staff(db, username: str, password: str, role: str):

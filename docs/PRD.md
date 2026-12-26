@@ -1,4 +1,4 @@
-# SilentSOS: Product Requirements (one page)
+# QuietSOS: Product Requirements (one page)
 
 **Status:** prototype for consenting volunteers. **Setting:** a secure office door with a webcam and a security desk.
 

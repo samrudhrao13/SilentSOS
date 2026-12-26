@@ -1,4 +1,4 @@
-"""Screenshots of the REAL SilentSOS pages, filled with SIMULATED demo data (illustrated scene, fake head movements).
+"""Screenshots of the REAL QuietSOS pages, filled with SIMULATED demo data (illustrated scene, fake head movements).
 
 Starts the real web app on a throwaway database, then uses headless Chrome to photograph the pages.
 Output: website/assets/shots/*.png
@@ -14,21 +14,23 @@ import uvicorn  # noqa: E402
 from cryptography.fernet import Fernet  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
-from make_scene import BYST_BOX, USER_BOX, build_scene  # noqa: E402
-from silentsos import config  # noqa: E402
-from silentsos.pipeline import Engine  # noqa: E402
-from silentsos.storage.crypto import Crypto  # noqa: E402
-from silentsos.storage.db import Database  # noqa: E402
-from silentsos.vision.detector import Face  # noqa: E402
-from silentsos.web.app import create_app  # noqa: E402
-from silentsos.web.auth import hash_password  # noqa: E402
+import cv2  # noqa: E402
+from quietsos import config  # noqa: E402
+from quietsos.pipeline import Engine  # noqa: E402
+from quietsos.storage.crypto import Crypto  # noqa: E402
+from quietsos.storage.db import Database  # noqa: E402
+from quietsos.vision.detector import Face  # noqa: E402
+from quietsos.web.app import create_app  # noqa: E402
+from quietsos.web.auth import hash_password  # noqa: E402
 
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 OUT = ROOT / "website" / "assets" / "shots"; OUT.mkdir(parents=True, exist_ok=True)
 PORT = 8765
 
 config.RESULT_SHOW_S = 9999          # keep the result on screen for the photo; every detection rule stays at its real default
-scene = build_scene()
+# the same illustration as the website (marketing/make_scene.py), scaled to the camera's 640x480
+scene = cv2.resize(cv2.imread(str(ROOT / "website" / "assets" / "clip-original.png")), (640, 480), interpolation=cv2.INTER_AREA)
+USER_BOX, BYST_BOX = (263, 157, 114, 149), (437, 153, 81, 106)
 face = lambda b: Face(*b, 0.95, np.zeros(15, np.float32))
 USER, BYST = face(USER_BOX), face(BYST_BOX)
 
@@ -47,7 +49,7 @@ class Pose:
 steps = [(1.3, (0, 0)), (1.7, (0.3, 0)), (2.1, (0, 0)), (2.5, (0, -0.25)), (2.9, (0, 0)), (3.3, (-0.3, 0))]   # rest, LEFT, UP, RIGHT
 SIGNAL = lambda t: next((p for u, p in steps if t < u), (0, 0))
 
-tmp = Path(tempfile.mkdtemp(prefix="silentsos_shots_"))
+tmp = Path(tempfile.mkdtemp(prefix="quietsos_shots_"))
 db = Database(tmp / "s.db", Crypto(Fernet.generate_key()), tmp / "clips"); db.init_schema()
 db.add_staff("operator", hash_password("operatorpass1"), "operator"); db.add_staff("admin", hash_password("adminpassword1"), "admin")
 det, pose = Det(), Pose()
@@ -68,7 +70,7 @@ while not server.started: time.sleep(0.05)
 
 def cookie_for(user, pw):
     c = TestClient(app, follow_redirects=False); c.post("/staff/login", data={"username": user, "password": pw})
-    return "silentsos_staff=" + c.cookies.get("silentsos_staff")
+    return "quietsos_staff=" + c.cookies.get("quietsos_staff")
 ADMIN, OPER = cookie_for("admin", "adminpassword1"), cookie_for("operator", "operatorpass1")
 
 def wait(fn, t=30):

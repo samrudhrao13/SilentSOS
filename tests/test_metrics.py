@@ -1,6 +1,6 @@
 import pytest
 
-from silentsos.logic.metrics import compute_metrics, wilson
+from quietsos.logic.metrics import compute_metrics, wilson
 
 
 def T(label, alert, identified=True, lighting="bright", delay=None):

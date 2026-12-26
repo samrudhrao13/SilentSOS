@@ -4,10 +4,10 @@ import numpy as np
 import pytest
 from cryptography.fernet import Fernet
 
-from silentsos import config
-from silentsos.storage import clips, retention
-from silentsos.storage.crypto import Crypto
-from silentsos.vision.blur import blur_except, blurred_jpeg
+from quietsos import config
+from quietsos.storage import clips, retention
+from quietsos.storage.crypto import Crypto
+from quietsos.vision.blur import blur_except, blurred_jpeg
 
 
 def noisy(seed=0):

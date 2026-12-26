@@ -1,5 +1,5 @@
 // Shared drawing for the website hero and the demo film: an illustrated person in front of
-// a door camera, and the scan overlays SilentSOS uses (face box, five key points, head pose).
+// a door camera, and the scan overlays QuietSOS uses (face box, five key points, head pose).
 // The person is drawn, not photographed: no real face appears anywhere.
 (function (root) {
   const C = {
@@ -148,7 +148,7 @@
     ctx.fillStyle = C.yellow; ctx.fillRect(x - w * 0.12, yy - 2, w * 1.24, 4);
   }
 
-  // Head pose from the five points, the same formula the app uses (silentsos/vision/head_pose.py).
+  // Head pose from the five points, the same formula the app uses (quietsos/vision/head_pose.py).
   function pose(pts) {
     const [e1, e2, n, m1, m2] = pts;
     const emx = (e1[0] + e2[0]) / 2, emy = (e1[1] + e2[1]) / 2, dx = Math.abs(e2[0] - e1[0]);

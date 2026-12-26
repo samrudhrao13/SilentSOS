@@ -1,4 +1,4 @@
-"""Start SilentSOS:  python -m silentsos.main   then open http://127.0.0.1:8000"""
+"""Start QuietSOS:  python -m quietsos.main   then open http://127.0.0.1:8000"""
 import logging
 
 import uvicorn

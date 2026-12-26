@@ -1,5 +1,5 @@
-// The SilentSOS demo film. render(t) draws the frame at t seconds; capture.mjs records it.
-// Yellow always means "what SilentSOS sees". Everything shown is an illustration of the real rules
+// The QuietSOS demo film. render(t) draws the frame at t seconds; capture.mjs records it.
+// Yellow always means "what QuietSOS sees". Everything shown is an illustration of the real rules
 // (6-second window, 1-second hold, 3-second second-person rule, 0.363 match threshold).
 {
 const { C, clamp, ease, seg, lerp, view, brackets, points, mesh, scanline, pose, ell } = Scan;
@@ -72,7 +72,7 @@ function panel(x, y, w, h, st, after, o = {}) {
   if (o.label !== false) txt("Camera view, illustrated person", x, y + h + 46, { size: 22, color: GREY, weight: 500, alpha: o.labelAlpha == null ? 1 : o.labelAlpha, rise: 0 });
   return res;
 }
-// Everything blurred except the user's face box: the same idea as silentsos/vision/blur.py.
+// Everything blurred except the user's face box: the same idea as quietsos/vision/blur.py.
 function blurredView(c, w, h, st, radius) {
   off.width = w; off.height = h; const res = view(offc, w, h, st);
   off2.width = w; off2.height = h;
@@ -99,7 +99,7 @@ function eyeOff(x, y, s, color) {
   ctx.beginPath(); ctx.arc(x, y, s * 0.12, 0, Math.PI * 2); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(x - s * 0.4, y + s * 0.38); ctx.lineTo(x + s * 0.4, y - s * 0.38); ctx.stroke(); ctx.restore();
 }
-function mark(x, y, s, color, k = 1) {   // the SilentSOS mark: an open ring with a dot
+function mark(x, y, s, color, k = 1) {   // the QuietSOS mark: an open ring with a dot
   ctx.save(); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = s * 0.125; ctx.lineCap = "round";
   const a0 = -0.32 * Math.PI, sweep = 1.72 * Math.PI * clamp(k);
   ctx.beginPath(); ctx.arc(x, y, s * 0.38, a0 + 0.06, a0 + 0.06 + sweep); ctx.stroke();
@@ -121,7 +121,7 @@ let SCENE_K = 0;
 function intro(u) {
   ctx.fillStyle = NIGHT; ctx.fillRect(0, 0, W, H);
   mark(W / 2, 400, 150, C.yellow, seg(u, 0.2, 1.6));
-  txt("SilentSOS", W / 2, 600, { size: 128, weight: 700, color: WHITE, align: "center", alpha: fade(u, 0.9, 0.7), spacing: -3 });
+  txt("QuietSOS", W / 2, 600, { size: 128, weight: 700, color: WHITE, align: "center", alpha: fade(u, 0.9, 0.7), spacing: -3 });
   txt("A silent alarm inside a face check", W / 2, 680, { size: 44, weight: 450, color: "#bdbdb6", align: "center", alpha: fade(u, 2.4, 0.7) });
 }
 
@@ -403,7 +403,7 @@ function limits(u) {
 function outro(u) {
   ctx.fillStyle = NIGHT; ctx.fillRect(0, 0, W, H);
   mark(W / 2, 390, 130, C.yellow, 1);
-  txt("SilentSOS", W / 2, 580, { size: 112, weight: 700, color: WHITE, align: "center", alpha: fade(u, 0.3, 0.6), spacing: -3 });
+  txt("QuietSOS", W / 2, 580, { size: 112, weight: 700, color: WHITE, align: "center", alpha: fade(u, 0.3, 0.6), spacing: -3 });
   txt("A research prototype for consenting volunteers.", W / 2, 670, { size: 38, weight: 450, color: "#bdbdb6", align: "center", alpha: fade(u, 1.6, 0.6) });
   txt("Not a certified security product.", W / 2, 724, { size: 38, weight: 450, color: "#bdbdb6", align: "center", alpha: fade(u, 2.2, 0.6) });
   txt("To know more about this project: samrudhgrao@gmail.com", W / 2, 860, { size: 34, weight: 600, color: C.yellow, align: "center", alpha: fade(u, 2.8, 0.6) });

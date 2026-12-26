@@ -21,8 +21,8 @@ DETECT_NMS = 0.3            # merge overlapping boxes
 DETECT_TOP_K = 20
 
 # ---- Stage 2: storage, matching, enrolment ----
-DB_PATH = DATA_DIR / "silentsos.db"
-KEYRING_SERVICE = "SilentSOS"          # name of the entry in Windows Credential Manager
+DB_PATH = DATA_DIR / "silentsos.db"   # old name kept so saved data is found
+KEYRING_SERVICE = "SilentSOS"          # name of the entry in Windows Credential Manager; old name kept so saved data still opens
 KEYRING_USERNAME = "data-encryption-key"
 
 # Face matching (SFace). 0.363 is the cosine value OpenCV publishes for SFace.
@@ -52,9 +52,9 @@ SESSION_HOURS = 8
 LOGIN_MAX_FAILS = 5
 LOGIN_LOCK_S = 60
 
-CONSENT_VERSION = "1"
+CONSENT_VERSION = "2"
 CONSENT_TEXT = (
-    "This is a research demo, not a certified security product. "
+    "This is a research prototype, not a certified security product. "
     "If you agree: (1) the system stores numbers that describe your face (an 'embedding'), "
     "not photos of you; (2) it stores your secret head-movement sequence, encrypted; "
     "(3) when an alert is raised it may save a short clip in which everyone except you is blurred, "

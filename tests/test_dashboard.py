@@ -6,10 +6,10 @@ import pytest
 from fastapi.testclient import TestClient
 
 from scripts.create_staff import create_staff
-from silentsos.pipeline import Engine
-from silentsos.storage import clips
-from silentsos.vision.blur import blurred_jpeg
-from silentsos.web.app import create_app
+from quietsos.pipeline import Engine
+from quietsos.storage import clips
+from quietsos.vision.blur import blurred_jpeg
+from quietsos.web.app import create_app
 
 from .conftest import FakeCamera, FakeDetector, FakePose, FakeRecogniser
 
@@ -87,12 +87,12 @@ def test_clip_plays_back_and_is_gone_after_expiry_purge(env):
     login(client)
     d = client.get(f"/staff/api/clips/{cid}").json()
     assert d["fps"] == 10 and len(d["frames"]) == 3
-    from silentsos.storage.retention import purge_expired
+    from quietsos.storage.retention import purge_expired
     purge_expired(db, datetime.now(timezone.utc) + timedelta(hours=25))
     assert client.get(f"/staff/api/clips/{cid}").status_code == 404
     assert client.get("/staff/api/alerts").json()["alerts"][0]["clip_id"] is None   # shows "expired"
 
 
 def test_dashboard_script_never_uses_innerhtml():
-    js = (Path(__file__).resolve().parent.parent / "silentsos/web/static/dashboard.js").read_text()
+    js = (Path(__file__).resolve().parent.parent / "quietsos/web/static/dashboard.js").read_text()
     assert "innerHTML" not in js and "insertAdjacentHTML" not in js

@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 from .. import config
 
-log = logging.getLogger("silentsos")
+log = logging.getLogger("quietsos")
 ORPHAN_MIN_AGE_S = 120   # a clip file with no database row is only removed once it is this old
 
 

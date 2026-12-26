@@ -13,7 +13,7 @@ const chromePaths = ["C:/Program Files/Google/Chrome/Application/chrome.exe", "C
 const chromeExe = chromePaths.find(existsSync);
 if (!chromeExe) throw new Error("Chrome not found");
 
-const profile = mkdtempSync(join(tmpdir(), "silentsos-film-"));
+const profile = mkdtempSync(join(tmpdir(), "quietsos-film-"));
 const chrome = spawn(chromeExe, ["--headless=new", `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
   "--hide-scrollbars", "--force-device-scale-factor=1", "--allow-file-access-from-files", `--window-size=${W},${H}`, "about:blank"], { stdio: "ignore" });
 

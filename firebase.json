@@ -1,0 +1,7 @@
+{
+  "hosting": {
+    "site": "quietsos",
+    "public": "website",
+    "ignore": ["README.md", "**/.*"]
+  }
+}

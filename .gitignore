@@ -5,3 +5,5 @@ models/
 data/
 .pytest_cache/
 .vscode/
+firebase-debug.log
+.firebase/

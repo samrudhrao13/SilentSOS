@@ -1,7 +1,7 @@
 import pytest
 
-from silentsos import config
-from silentsos.pipeline import Engine
+from quietsos import config
+from quietsos.pipeline import Engine
 
 from .conftest import FakeCamera, FakeDetector, FakePose, FakeRecogniser, make_face, wait_until
 

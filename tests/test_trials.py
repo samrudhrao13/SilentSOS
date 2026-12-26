@@ -6,9 +6,9 @@ import pytest
 from fastapi.testclient import TestClient
 
 from scripts.create_staff import create_staff
-from silentsos import config
-from silentsos.pipeline import Engine
-from silentsos.web.app import create_app
+from quietsos import config
+from quietsos.pipeline import Engine
+from quietsos.web.app import create_app
 
 from .conftest import FakeCamera, FakeDetector, FakePose, FakeRecogniser, make_face, wait_until
 from .test_silence import STEPS, WINDOW, signal_script

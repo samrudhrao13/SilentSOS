@@ -1,4 +1,4 @@
-// SilentSOS website. Drawings come from assets/js/scan.js (the same code that draws the film).
+// QuietSOS website. Drawings come from assets/js/scan.js (the same code that draws the film).
 // Text is set with textContent only.
 {
 const { C, clamp, seg, view, brackets, points, mesh, scanline } = Scan;

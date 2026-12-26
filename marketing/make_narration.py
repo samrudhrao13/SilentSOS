@@ -25,7 +25,7 @@ GAP, FADE = 0.25, 0.3
 
 # Scene lengths must match SCENES in marketing/film/film.js.
 NARRATION = [
-    ("Title", 7, [(1.0, "SilentSOS."), (2.6, "A silent alarm, inside a face check.")]),
+    ("Title", 7, [(1.0, "QuietSOS."), (2.6, "A silent alarm, inside a face check.")]),
     ("The problem", 12, [(0.5, "At a secure door, a face check proves who you are."),
                          (4.6, "But it can't tell if someone behind you is forcing you in.")]),
     ("How the face scan works", 12, [(0.4, "First, it finds the face and five key points."),
@@ -40,7 +40,7 @@ NARRATION = [
     ("Privacy", 11, [(0.5, "Before a clip is saved, everyone but the user is blurred."),
                      (4.8, "It's encrypted, and deleted after twenty-four hours.")]),
     ("Honest limits", 9, [(0.4, "It's a prototype."), (1.9, "A photo or video can still fool it, and it needs real trials before any accuracy claims.")]),
-    ("End", 6, [(0.5, "SilentSOS."), (1.9, "Built for consenting volunteers.")]),
+    ("End", 6, [(0.5, "QuietSOS."), (1.9, "Built for consenting volunteers.")]),
 ]
 
 PS = ("Add-Type -AssemblyName System.Speech; $s = New-Object System.Speech.Synthesis.SpeechSynthesizer; "
@@ -49,6 +49,7 @@ PS = ("Add-Type -AssemblyName System.Speech; $s = New-Object System.Speech.Synth
 
 
 def speak(text: str, out: Path) -> np.ndarray:
+    text = text.replace("QuietSOS", "Quiet S O S")   # say the name clearly
     env = dict(os.environ, TTS_VOICE=VOICE, TTS_RATE=str(RATE), TTS_OUT=str(out), TTS_TEXT=text)
     subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", PS], env=env, check=True, capture_output=True)
     with wave.open(str(out), "rb") as w:
@@ -87,7 +88,7 @@ def ts(sec: float) -> str:
 
 
 def main(ffmpeg: str, film: str):
-    work = Path(tempfile.mkdtemp(prefix="silentsos-narration-"))
+    work = Path(tempfile.mkdtemp(prefix="quietsos-narration-"))
     total = sum(d for _, d, _ in NARRATION)
     voice = np.zeros(int(total * SR) + SR, dtype=np.float32)
     cues, start0 = [], 0.0
@@ -119,7 +120,7 @@ def main(ffmpeg: str, film: str):
         md += [f"## {title}", "", " ".join(t for _, t in lines), ""]
     (ROOT / "docs" / "NARRATION.md").write_text("\n".join(md), encoding="utf-8")
 
-    out = VIDEO / "silentsos-demo.mp4"
+    out = VIDEO / "quietsos-film.mp4"
     subprocess.run([ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-i", film, "-i", str(wav), "-map", "0:v", "-map", "1:a",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-shortest", str(out)], check=True)
     print(f"{len(cues)} lines, last ends at {cues[-1][1]:.1f}s of {total}s -> {out}")

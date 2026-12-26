@@ -4,7 +4,7 @@ The demo film is narrated by a synthetic computer voice (Windows, offline), over
 
 ## Title
 
-SilentSOS. A silent alarm, inside a face check.
+QuietSOS. A silent alarm, inside a face check.
 
 ## The problem
 
@@ -36,4 +36,4 @@ It's a prototype. A photo or video can still fool it, and it needs real trials b
 
 ## End
 
-SilentSOS. Built for consenting volunteers.
+QuietSOS. Built for consenting volunteers.

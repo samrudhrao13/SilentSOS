@@ -5,10 +5,10 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from silentsos import config
-from silentsos.logic.risk import Risk
-from silentsos.pipeline import Engine
-from silentsos.web.app import create_app
+from quietsos import config
+from quietsos.logic.risk import Risk
+from quietsos.pipeline import Engine
+from quietsos.web.app import create_app
 
 from .conftest import FakeCamera, FakeDetector, FakePose, FakeRecogniser, make_face, wait_until
 
@@ -104,7 +104,7 @@ def test_a_saving_error_does_not_change_the_answer(setup, monkeypatch):
 
 
 def test_user_page_has_no_sound_and_no_risk_wording():
-    web = Path(__file__).resolve().parent.parent / "silentsos" / "web"
+    web = Path(__file__).resolve().parent.parent / "quietsos" / "web"
     text = "".join((web / f).read_text().lower() for f in ("templates/user.html", "static/user.js"))
     for banned in ("<audio", "new audio", "audiocontext", "speechsynthesis", "beep", ".play(", "vibrate",
                    "alert(", "critical", "high", "risk", "duress", "signal", "second person"):

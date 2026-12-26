@@ -12,8 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import cv2  # noqa: E402
 
-from silentsos.camera import Camera  # noqa: E402
-from silentsos.vision.detector import FaceDetector, nearest_face  # noqa: E402
+from quietsos.camera import Camera  # noqa: E402
+from quietsos.vision.detector import FaceDetector, nearest_face  # noqa: E402
 
 GREEN, ORANGE, WHITE = (0, 200, 0), (0, 140, 255), (255, 255, 255)
 
@@ -42,7 +42,7 @@ def main():
             last = now
             cv2.putText(frame, f"FPS {fps:.0f}  faces {len(faces)}  (Q = quit)", (8, 20),
                         cv2.FONT_HERSHEY_SIMPLEX, 0.55, WHITE, 1)
-            cv2.imshow("SilentSOS - stage 1", frame)
+            cv2.imshow("QuietSOS - stage 1", frame)
             if cv2.waitKey(1) & 0xFF in (ord("q"), ord("Q")):
                 break
     finally:

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SilentSOS</title>
-  <meta name="description" content="SilentSOS is a research prototype that lets a person who is forced to open a secure door raise a silent alarm with a secret head movement. The door still opens. A human reviewer is quietly told.">
+  <title>QuietSOS</title>
+  <meta name="description" content="QuietSOS is a research prototype that lets a person who is forced to open a secure door raise a silent alarm with a secret head movement. The door still opens. A human reviewer is quietly told.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8'/%3E%3Cpath d='M20.6 8.6A9 9 0 1 1 9.4 9.9' fill='none' stroke='%23ffe600' stroke-width='3.4' stroke-linecap='round'/%3E%3Ccircle cx='15.4' cy='7.2' r='2.1' fill='%23ffe600'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -14,9 +14,9 @@
 <div class="bar">
 <p class="proto"><strong>Prototype only.</strong> Not a certified security product. Do not rely on it in an emergency. <a href="https://github.com/samrudhrao13/SilentSOS">Source code on GitHub</a></p>
 <header class="top band">
-  <a class="brand" href="#top" aria-label="SilentSOS, back to the top">
+  <a class="brand" href="#top" aria-label="QuietSOS, back to the top">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20.6 8.6A9 9 0 1 1 9.4 9.9" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><circle cx="15.4" cy="7.2" r="2.1" fill="currentColor"/></svg>
-    SilentSOS
+    QuietSOS
   </a>
   <nav aria-label="Main" class="scroll">
     <a class="gh" href="https://github.com/samrudhrao13/SilentSOS">GitHub</a>
@@ -36,7 +36,7 @@
     <div class="hero__text">
       <p class="note">A research prototype for consenting volunteers</p>
       <h1>A silent alarm, hidden inside a face check.</h1>
-      <p class="lede">If someone forces you to open a secure door, a face check still says yes. SilentSOS lets you answer a second question nobody else can see: a secret head movement that quietly alerts a human reviewer. The door opens as normal.</p>
+      <p class="lede">If someone forces you to open a secure door, a face check still says yes. QuietSOS lets you answer a second question nobody else can see: a secret head movement that quietly alerts a human reviewer. The door opens as normal.</p>
       <div class="cta">
         <a class="btn btn--solid" href="https://github.com/samrudhrao13/SilentSOS">View on GitHub</a>
         <a class="btn btn--line" href="#film">Watch the film</a>
@@ -52,7 +52,7 @@
         <span class="seq" aria-label="Secret sequence in this example: left, up, right">
           <span data-move="0">Left</span><span data-move="1">Up</span><span data-move="2">Right</span>
         </span>
-        <span class="muted">Illustrated person. Yellow marks what SilentSOS sees.</span>
+        <span class="muted">Illustrated person. Yellow marks what QuietSOS sees.</span>
       </figcaption>
     </figure>
   </section>
@@ -154,16 +154,16 @@
     </div>
     <div class="film__frame">
       <video controls preload="metadata" poster="assets/video/poster.png" aria-describedby="film-note">
-        <source src="assets/video/silentsos-demo.mp4" type="video/mp4">
+        <source src="assets/video/quietsos-film.mp4" type="video/mp4">
         <track kind="captions" src="assets/video/captions.vtt" srclang="en" label="English">
-        <p>Your browser can't play this video. <a href="assets/video/silentsos-demo.mp4" download>Download the MP4</a>.</p>
+        <p>Your browser can't play this video. <a href="assets/video/quietsos-film.mp4" download>Download the MP4</a>.</p>
       </video>
     </div>
-    <p id="film-note" class="film__note">Every scene is an animated illustration of the real rules: the six-second window, the one-second hold, the three-second rule and the 0.363 match threshold. <a href="assets/video/silentsos-demo.mp4" download>Download the MP4</a> or <a href="https://github.com/samrudhrao13/SilentSOS/blob/main/docs/NARRATION.md">read the script</a>.</p>
+    <p id="film-note" class="film__note">Every scene is an animated illustration of the real rules: the six-second window, the one-second hold, the three-second rule and the 0.363 match threshold. <a href="assets/video/quietsos-film.mp4" download>Download the MP4</a> or <a href="https://github.com/samrudhrao13/SilentSOS/blob/main/docs/NARRATION.md">read the script</a>.</p>
   </section>
 
   <section class="band app">
-    <h2>The real app, running on demo data.</h2>
+    <h2>The real app, running on sample data.</h2>
     <div class="shots scroll">
       <figure><img src="assets/shots/dashboard.png" width="1440" height="900" loading="lazy" alt="Operator dashboard of the real app with one critical alert, its reasons, a blurred clip and Confirm and False alarm buttons."><figcaption>Operator dashboard: time, user, risk, reasons, clip, decision.</figcaption></figure>
       <figure><img src="assets/shots/enrol.png" width="1440" height="900" loading="lazy" alt="Enrolment page of the real app with the consent text, a name field and the secret sequence picker."><figcaption>Enrolment: consent first, then the secret sequence.</figcaption></figure>
@@ -185,7 +185,7 @@
     <figure class="compare">
       <div class="compare__box" id="compare" style="--pos:50%">
         <img src="assets/clip-original.png" width="960" height="720" alt="Illustration: the user at a door with a second person standing close behind.">
-        <img class="compare__after" src="assets/clip-blurred.png" width="960" height="720" alt="The same picture after SilentSOS's blur: only the user's face is sharp.">
+        <img class="compare__after" src="assets/clip-blurred.png" width="960" height="720" alt="The same picture after QuietSOS's blur: only the user's face is sharp.">
         <span class="compare__line" aria-hidden="true"></span>
       </div>
       <label class="compare__control" for="compare-range">Drag to compare before and after
@@ -205,7 +205,7 @@
         <div><dt>Missed cases</dt><dd>Staged-duress trials with no alert</dd></div>
         <div><dt>Average alert delay</dt><dd>From the end of the signal to the saved alert</dd></div>
       </dl>
-      <p class="muted">No accuracy figures are published for SilentSOS yet. Until trials are run, the page says "No data yet".</p>
+      <p class="muted">No accuracy figures are published for QuietSOS yet. Until trials are run, the page says "No data yet".</p>
     </div>
     <div class="honest__limits">
       <h2>What it can't do yet</h2>
@@ -227,20 +227,20 @@
       <div class="cta">
         <a class="btn btn--solid" href="https://github.com/samrudhrao13/SilentSOS/blob/main/docs/PRD.md">Read the one-page PRD</a>
         <a class="btn btn--line" href="https://github.com/samrudhrao13/SilentSOS#readme">README</a>
-        <a class="btn btn--line" href="https://github.com/samrudhrao13/SilentSOS/blob/main/docs/DEMO_SCRIPT.md">Demo script</a>
+        <a class="btn btn--line" href="https://github.com/samrudhrao13/SilentSOS/blob/main/docs/WALKTHROUGH.md">Walkthrough script</a>
       </div>
     </div>
 <pre><code>py -3.12 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .venv\Scripts\python.exe scripts\download_models.py
 .venv\Scripts\python.exe scripts\create_staff.py
-.venv\Scripts\python.exe -m silentsos.main</code></pre>
+.venv\Scripts\python.exe -m quietsos.main</code></pre>
   </section>
 </main>
 
 <footer class="band">
-  <p class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20.6 8.6A9 9 0 1 1 9.4 9.9" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><circle cx="15.4" cy="7.2" r="2.1" fill="#ffe600"/></svg>SilentSOS</p>
-  <p>A research prototype for consenting volunteers. It is not a certified security product. The people on this page are illustrations, and the app screenshots use simulated demo data.</p>
+  <p class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20.6 8.6A9 9 0 1 1 9.4 9.9" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><circle cx="15.4" cy="7.2" r="2.1" fill="#ffe600"/></svg>QuietSOS</p>
+  <p>A research prototype for consenting volunteers. It is not a certified security product. The people on this page are illustrations, and the app screenshots use simulated sample data.</p>
   <p class="contact">To know more about this project, email <a href="mailto:samrudhgrao@gmail.com">samrudhgrao@gmail.com</a></p>
 </footer>
 

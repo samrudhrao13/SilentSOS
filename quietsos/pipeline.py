@@ -20,7 +20,7 @@ from .storage import clips
 from .vision.blur import blurred_jpeg
 from .vision.detector import Face, nearest_face
 
-log = logging.getLogger("silentsos")
+log = logging.getLogger("quietsos")
 
 
 @dataclass

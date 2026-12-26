@@ -1,6 +1,6 @@
-from silentsos import config
-from silentsos.logic.second_person import detect_second_person, is_close
-from silentsos.pipeline import Engine
+from quietsos import config
+from quietsos.logic.second_person import detect_second_person, is_close
+from quietsos.pipeline import Engine
 
 from .conftest import FakeCamera, FakeDetector, FakePose, FakeRecogniser, make_face, wait_until
 

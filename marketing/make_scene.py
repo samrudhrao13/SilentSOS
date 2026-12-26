@@ -2,7 +2,7 @@
 
 The scene is the same illustration used in the film (marketing/film/still.html, drawn by
 website/assets/js/scan.js). The "after" picture is made by the app's real blur code,
-silentsos.vision.blur.blur_except, so the website shows what SilentSOS actually saves.
+quietsos.vision.blur.blur_except, so the website shows what QuietSOS actually saves.
 Usage:  python marketing/make_scene.py
 """
 import json
@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT))
 
 import cv2  # noqa: E402
 
-from silentsos.vision.blur import blur_except  # noqa: E402
+from quietsos.vision.blur import blur_except  # noqa: E402
 
 CHROME = next(p for p in (Path("C:/Program Files/Google/Chrome/Application/chrome.exe"),
                           Path("C:/Program Files (x86)/Google/Chrome/Application/chrome.exe")) if p.exists())

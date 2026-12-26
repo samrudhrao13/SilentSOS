@@ -1,4 +1,4 @@
-# SilentSOS website
+# QuietSOS website
 
 > **Prototype only.** Not a certified security product.
 
@@ -6,10 +6,10 @@ A static site: open `index.html` in a browser (no build step, no internet needed
 
 - `index.html`, `styles.css`, `site.js`: the page. The hero camera view is animated; `index.html?sit=critical` opens the "Try it" demo with a situation selected.
 - `assets/js/scan.js`: draws the illustrated person and the scan marks. The same file draws the film, so the site and the film always match.
-- `assets/video/`: the 97-second film (`silentsos-demo.mp4`, H.264 and AAC, 1080p, 30 fps), `captions.vtt` and `poster.png`. Narrated by a synthetic Windows voice over a quiet synthesised music bed. Script: [`docs/NARRATION.md`](../docs/NARRATION.md).
+- `assets/video/`: the 97-second film (`quietsos-film.mp4`, H.264 and AAC, 1080p, 30 fps), `captions.vtt` and `poster.png`. Narrated by a synthetic Windows voice over a quiet synthesised music bed. Script: [`docs/NARRATION.md`](../docs/NARRATION.md).
 - `assets/clip-original.png`, `assets/clip-blurred.png`: the privacy before/after. The "after" is made by the app's real blur code.
-- `assets/shots/`: real screenshots of the app running on simulated demo data.
-- Document links on the page (README, PRD, demo script, narration) open on [GitHub](https://github.com/samrudhrao13/SilentSOS).
+- `assets/shots/`: real screenshots of the app running on simulated sample data.
+- Document links on the page (README, PRD, walkthrough script, narration) open on [GitHub](https://github.com/samrudhrao13/SilentSOS).
 
 ## Rebuilding (scripts in `../marketing/`)
 
