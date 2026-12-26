@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block nav %}{% include "staff_nav.html" %}{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Enrol a volunteer</h1>
+  <div class="cols">
+    <div>
+      <label>Name <input id="name" maxlength="60"></label>
+      <h3>Consent</h3>
+      <p class="consent">{{ consent_text }}</p>
+      <label class="check"><input type="checkbox" id="consent"> The volunteer has read this and agrees.</label>
+      <h3>Secret head-movement sequence</h3>
+      <p class="hint">Choose {{ seq_min }} or {{ seq_max }} moves, from the volunteer's point of view. Do not repeat the same move twice in a row. Only the volunteer should see this screen.</p>
+      <div id="pad">
+        {% for m in moves %}<button type="button" class="move" data-move="{{ m }}">{{ m }}</button>{% endfor %}
+        <button type="button" id="clear" class="link">Clear</button>
+      </div>
+      <p>Sequence: <span id="seq">(none)</span></p>
+      <p><button id="start">Start capturing</button> <button id="cancel" class="link" hidden>Cancel</button></p>
+      <progress id="bar" value="0" max="1" hidden></progress>
+      <p id="msg" class="status"></p>
+    </div>
+    <div><img id="video" src="/staff/video" alt="Camera view"></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/enrol.js"></script>{% endblock %}
