@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Access check{% endblock %}
+{% block bodyclass %}user{% endblock %}
+{% block content %}
+<section class="center">
+  <h1>Access check</h1>
+  <img id="video" src="/video" alt="Camera view">
+  <p id="msg" class="status idle">Look at the camera, then press Verify.</p>
+  <button id="go" class="big">Verify</button>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/user.js"></script>{% endblock %}
