@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Test mode{% endblock %}
+{% block nav %}{% include "staff_nav.html" %}{% endblock %}
+{% block content %}
+<section class="card wide">
+  <h1>Test mode</h1>
+  <p class="hint">Each trial is one full check (about 6 seconds) that you label first. <b>Normal:</b> the volunteer just looks at the camera.
+  <b>Staged duress:</b> the volunteer does the secret signal, and a helper may stand close. Trials create no alerts on the operator dashboard.
+  Aim for at least 30 normal and 30 duress trials, in each lighting you care about; fewer trials give very wide ranges.</p>
+  <div class="cols">
+    <div>
+      <label>This trial is <select id="label"><option value="normal">Normal</option><option value="duress">Staged duress</option></select></label>
+      <label>Lighting <select id="lighting"><option value="bright">Bright</option><option value="dim">Dim</option><option value="backlit">Backlit</option></select></label>
+      <p><button id="run">Run trial</button></p>
+      <progress id="bar" value="0" max="1" hidden></progress>
+      <p id="result" class="status"></p>
+    </div>
+    <div><img id="video" src="/staff/video" alt="Camera view"></div>
+  </div>
+</section>
+<section class="card wide" style="margin-top:16px">
+  <h2>Results <a class="btn" style="float:right" href="/staff/trials.csv">Export CSV</a></h2>
+  <div id="metrics"></div>
+</section>
+<section class="card wide" style="margin-top:16px">
+  <h2>Trial log</h2>
+  <table><thead><tr><th>#</th><th>Time</th><th>Label</th><th>Lighting</th><th>Recognised</th><th>Risk</th><th>Alert</th><th>Delay (s)</th><th>Brightness</th><th></th></tr></thead>
+  <tbody id="log"></tbody></table>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/trials.js"></script>{% endblock %}
