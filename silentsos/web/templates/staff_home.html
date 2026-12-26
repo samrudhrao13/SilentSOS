@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block nav %}{% include "staff_nav.html" %}{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Welcome, {{ session.username }}</h1>
+  <p><a class="btn" href="/staff/dashboard">Open the alert dashboard</a></p>
+  {% if session.role == 'admin' %}
+  <p><a class="btn" href="/staff/enrol">Enrol a new user</a> <a class="btn" href="/staff/users">Manage users</a> <a class="btn" href="/staff/practice">Practice the signal</a> <a class="btn" href="/staff/trials">Test mode and metrics</a></p>
+  {% endif %}
+</section>
+{% endblock %}

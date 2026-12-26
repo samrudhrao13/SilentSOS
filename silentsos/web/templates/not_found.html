@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Page not found{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Page not found</h1>
+  <p class="hint">There is no page at <code>{{ path }}</code>.</p>
+  <p><a class="btn" href="/">User screen</a> <a class="btn" href="/staff">Staff area</a></p>
+  <p class="hint">Staff pages: <a href="/staff/dashboard">alerts</a>, <a href="/staff/enrol">enrol</a>,
+  <a href="/staff/users">users</a>, <a href="/staff/practice">practice</a>, <a href="/staff/trials">test mode and metrics</a>.
+  You will be asked to log in.</p>
+</section>
+{% endblock %}

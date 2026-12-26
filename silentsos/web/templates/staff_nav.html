@@ -1,0 +1,8 @@
+<header class="nav">
+  <strong>SilentSOS staff</strong>
+  <nav>
+    <a href="/staff">Home</a><a href="/staff/dashboard">Alerts</a>
+    {% if session.role == 'admin' %}<a href="/staff/enrol">Enrol</a><a href="/staff/users">Users</a><a href="/staff/practice">Practice</a><a href="/staff/trials">Test mode</a>{% endif %}
+  </nav>
+  <form method="post" action="/staff/logout"><span>{{ session.username }} ({{ session.role }})</span> <button class="link">Log out</button></form>
+</header>
