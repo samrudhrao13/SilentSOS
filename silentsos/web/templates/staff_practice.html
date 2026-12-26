@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block nav %}{% include "staff_nav.html" %}{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Practice the secret signal</h1>
+  <p class="hint">A dry run with the same rules as a real check. Nothing is saved and no alert is raised.
+  Look at the camera and stay still for the first second, then do the secret moves. The window lasts a few seconds.</p>
+  <div class="cols">
+    <div>
+      <label>Volunteer
+        <select id="user">{% for u in users %}<option value="{{ u.id }}">{{ u.name }}</option>{% endfor %}</select>
+      </label>
+      <p><button id="start">Start practice</button></p>
+      <progress id="bar" value="0" max="1" hidden></progress>
+      <p class="status" id="live"></p>
+      <p class="status" id="result"></p>
+      <p class="hint">Live numbers are the head position relative to the camera. Use them to tune the thresholds
+      in <code>silentsos/config.py</code> (YAW_ON, PITCH_ON) if turns are missed or noise counts as turns.</p>
+    </div>
+    <div><img id="video" src="/staff/video" alt="Camera view"></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/practice.js"></script>{% endblock %}
