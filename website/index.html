@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SilentSOS</title>
+  <meta name="description" content="SilentSOS is a research prototype that lets a person who is forced to open a secure door raise a silent alarm with a secret head movement. The door still opens. A human reviewer is quietly told.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8'/%3E%3Cpath d='M20.6 8.6A9 9 0 1 1 9.4 9.9' fill='none' stroke='%23ffe600' stroke-width='3.4' stroke-linecap='round'/%3E%3Ccircle cx='15.4' cy='7.2' r='2.1' fill='%23ffe600'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<div class="bar">
+<p class="proto"><strong>Prototype only.</strong> Not a certified security product. Do not rely on it in an emergency. <a href="https://github.com/samrudhrao13/SilentSOS">Source code on GitHub</a></p>
+<header class="top band">
+  <a class="brand" href="#top" aria-label="SilentSOS, back to the top">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20.6 8.6A9 9 0 1 1 9.4 9.9" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><circle cx="15.4" cy="7.2" r="2.1" fill="currentColor"/></svg>
+    SilentSOS
+  </a>
+  <nav aria-label="Main" class="scroll">
+    <a class="gh" href="https://github.com/samrudhrao13/SilentSOS">GitHub</a>
+    <a href="#problem">Problem</a>
+    <a href="#solution">How it works</a>
+    <a href="#try">Try it</a>
+    <a href="#film">Film</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#limits">Limits</a>
+    <a href="#run">Run it</a>
+  </nav>
+</header>
+</div>
+
+<main id="main">
+  <section class="hero band" id="top">
+    <div class="hero__text">
+      <p class="note">A research prototype for consenting volunteers</p>
+      <h1>A silent alarm, hidden inside a face check.</h1>
+      <p class="lede">If someone forces you to open a secure door, a face check still says yes. SilentSOS lets you answer a second question nobody else can see: a secret head movement that quietly alerts a human reviewer. The door opens as normal.</p>
+      <div class="cta">
+        <a class="btn btn--solid" href="https://github.com/samrudhrao13/SilentSOS">View on GitHub</a>
+        <a class="btn btn--line" href="#film">Watch the film</a>
+        <a class="btn btn--line" href="#solution">See how it works</a>
+      </div>
+    </div>
+    <figure class="cam">
+      <div class="cam__frame">
+        <canvas id="hero-cam" width="760" height="570" role="img" aria-label="Animated illustration: the camera finds an illustrated person's face, marks five key points, matches them, and then follows a secret head movement: left, up, right."></canvas>
+        <p class="cam__status" id="hero-status" aria-hidden="true">Looking for a face</p>
+      </div>
+      <figcaption>
+        <span class="seq" aria-label="Secret sequence in this example: left, up, right">
+          <span data-move="0">Left</span><span data-move="1">Up</span><span data-move="2">Right</span>
+        </span>
+        <span class="muted">Illustrated person. Yellow marks what SilentSOS sees.</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="band problem" id="problem">
+    <h2>Face checks prove who you are. They can't tell if you're being forced.</h2>
+    <div class="problem__grid">
+      <p><strong>The check passes either way.</strong> A face scan answers one question: is this the enrolled person? Someone standing behind them with a threat doesn't change the answer.</p>
+      <p><strong>Saying no is dangerous.</strong> A refused door or a loud alarm tells the attacker they've been reported, at the moment the person is most at risk.</p>
+      <p><strong>So the alarm has to be silent.</strong> The person needs a way to ask for help that looks like nothing at all, and a human on the other end who decides what happens next.</p>
+    </div>
+  </section>
+
+  <section class="band solution" id="solution">
+    <h2>Three checks run in the same six seconds.</h2>
+    <p class="lede">Every recognised person gets the same fixed window. What happens inside it never changes the answer at the door.</p>
+    <ol class="how">
+      <li>
+        <canvas class="mini" data-mini="scan" width="480" height="360" role="img" aria-label="Illustration: a face inside a yellow box, with five yellow points on the eyes, nose and mouth corners."></canvas>
+        <h3>Who is it?</h3>
+        <p>YuNet finds the nearest face and five key points. SFace turns it into 128 numbers and compares them with the enrolled volunteer's. A score of 0.363 or more is a match. No photo is stored.</p>
+      </li>
+      <li>
+        <canvas class="mini" data-mini="signal" width="480" height="360" role="img" aria-label="Illustration: the same person with their head turned to one side, the five points following the turn."></canvas>
+        <h3>Did they give the signal?</h3>
+        <p>At enrolment each volunteer picks three or four moves from left, right, up and down. At the door they hold still for one second, then make the moves. Angles are measured from their own resting position.</p>
+      </li>
+      <li>
+        <canvas class="mini" data-mini="second" width="480" height="360" role="img" aria-label="Illustration: a second person standing close behind the user, marked with a dashed box and a yellow line between them."></canvas>
+        <h3>Is someone standing close?</h3>
+        <p>A second face that is large enough and near enough for more than three seconds counts. It is only measured, never identified. On its own it is logged, because most people nearby are innocent.</p>
+      </li>
+    </ol>
+
+    <div class="timeline" aria-label="The six-second window">
+      <div class="timeline__track">
+        <span class="t-hold" style="left:0;width:16.66%">Hold still</span>
+        <span class="t-move" style="left:26.6%;width:13.3%">Left</span>
+        <span class="t-move" style="left:48.3%;width:13.3%">Up</span>
+        <span class="t-move" style="left:70%;width:13.3%">Right</span>
+      </div>
+      <div class="timeline__track timeline__track--second">
+        <span class="t-near" style="left:8%;width:50%">Someone close over 3 s</span>
+      </div>
+      <div class="timeline__ticks" aria-hidden="true"><span>0 s</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6 s</span></div>
+      <p class="muted">After the window the door gets its answer first. Only then are the event and clip saved, in the background, so a slow save can never delay or change what the person sees.</p>
+    </div>
+  </section>
+
+  <section class="band rules" id="rules">
+    <div class="rules__text">
+      <h2>Two signals, four fixed rules, one answer at the door.</h2>
+      <p>Refusing the person would warn whoever is forcing them, so every level ends with "Access granted". Only the two serious levels reach the operator, and a person, not the software, decides what happens.</p>
+      <p class="muted">Automated tests check that all four levels give the same response, with the same fields and timing.</p>
+    </div>
+    <div class="grid2" role="table" aria-label="Risk rules">
+      <div role="row" class="grid2__head"><span role="columnheader"></span><span role="columnheader">Nobody close</span><span role="columnheader">Someone close</span></div>
+      <div role="row"><span role="rowheader">No signal</span>
+        <span role="cell" class="lvl"><b>Normal</b>Nothing is kept</span>
+        <span role="cell" class="lvl"><b>Low</b>Logged, no alert</span></div>
+      <div role="row"><span role="rowheader">Signal</span>
+        <span role="cell" class="lvl lvl--high"><b>High</b>Alert with a blurred clip</span>
+        <span role="cell" class="lvl lvl--crit"><b>Critical</b>Alert with a blurred clip</span></div>
+    </div>
+  </section>
+
+  <section class="band try" id="try">
+    <h2>Try it: only the operator's screen changes.</h2>
+    <div class="chooser" role="radiogroup" aria-label="What is happening at the door">
+      <label><input type="radio" name="sit" id="sit-normal" value="normal" checked><span>Nothing unusual</span></label>
+      <label><input type="radio" name="sit" id="sit-low" value="low"><span>Someone close</span></label>
+      <label><input type="radio" name="sit" id="sit-high" value="high"><span>Secret signal</span></label>
+      <label><input type="radio" name="sit" id="sit-critical" value="critical"><span>Both</span></label>
+    </div>
+    <div class="pair">
+      <figure class="door">
+        <figcaption>Door screen</figcaption>
+        <div class="door__screen">
+          <canvas id="door-cam" width="480" height="360" role="img" aria-label="Illustration of what the door camera sees in the chosen situation."></canvas>
+          <p class="granted"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M6.5 12.4l3.6 3.6 7.4-7.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Access granted</p>
+          <p class="muted small">Same words, same timing, no sound.</p>
+        </div>
+      </figure>
+      <figure class="console">
+        <figcaption>Operator dashboard</figcaption>
+        <div class="console__screen" aria-live="polite">
+          <div class="console__bar"><strong>Alerts</strong><span id="count">Nothing to review</span></div>
+          <div id="console-body"></div>
+        </div>
+      </figure>
+    </div>
+    <p class="muted small">An illustration of the four rules with example values. The real app's screens appear in the film and below.</p>
+  </section>
+
+  <section class="band film" id="film">
+    <div class="film__head">
+      <h2>Watch the film</h2>
+      <p>97 seconds, from the problem to the limits. Narrated by a synthetic computer voice, with captions.</p>
+    </div>
+    <div class="film__frame">
+      <video controls preload="metadata" poster="assets/video/poster.png" aria-describedby="film-note">
+        <source src="assets/video/silentsos-demo.mp4" type="video/mp4">
+        <track kind="captions" src="assets/video/captions.vtt" srclang="en" label="English">
+        <p>Your browser can't play this video. <a href="assets/video/silentsos-demo.mp4" download>Download the MP4</a>.</p>
+      </video>
+    </div>
+    <p id="film-note" class="film__note">Every scene is an animated illustration of the real rules: the six-second window, the one-second hold, the three-second rule and the 0.363 match threshold. <a href="assets/video/silentsos-demo.mp4" download>Download the MP4</a> or <a href="https://github.com/samrudhrao13/SilentSOS/blob/main/docs/NARRATION.md">read the script</a>.</p>
+  </section>
+
+  <section class="band app">
+    <h2>The real app, running on demo data.</h2>
+    <div class="shots scroll">
+      <figure><img src="assets/shots/dashboard.png" width="1440" height="900" loading="lazy" alt="Operator dashboard of the real app with one critical alert, its reasons, a blurred clip and Confirm and False alarm buttons."><figcaption>Operator dashboard: time, user, risk, reasons, clip, decision.</figcaption></figure>
+      <figure><img src="assets/shots/enrol.png" width="1440" height="900" loading="lazy" alt="Enrolment page of the real app with the consent text, a name field and the secret sequence picker."><figcaption>Enrolment: consent first, then the secret sequence.</figcaption></figure>
+      <figure><img src="assets/shots/trials.png" width="1440" height="900" loading="lazy" alt="Test mode page of the real app showing No data yet for all four measures."><figcaption>Test mode: labelled trials and honest metrics.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="band privacy" id="privacy">
+    <div class="privacy__text">
+      <h2>Everyone but the user is blurred before anything is saved.</h2>
+      <ul class="facts">
+        <li><b>No photos of faces are stored.</b> Enrolment keeps fifteen sets of 128 numbers, encrypted.</li>
+        <li><b>Blur by default.</b> The whole frame is blurred except the user's face, so a bystander the detector misses is still hidden.</li>
+        <li><b>Encrypted, then deleted.</b> Clips are saved as encrypted frames and deleted after 24 hours. The key lives in Windows Credential Manager.</li>
+        <li><b>Nobody else is identified.</b> Other faces are only counted and measured. No emotion detection, and no automatic call to the police.</li>
+        <li><b>Consent and deletion.</b> Consent is recorded before enrolment. Deleting a person removes their face data, alerts and clips.</li>
+      </ul>
+    </div>
+    <figure class="compare">
+      <div class="compare__box" id="compare" style="--pos:50%">
+        <img src="assets/clip-original.png" width="960" height="720" alt="Illustration: the user at a door with a second person standing close behind.">
+        <img class="compare__after" src="assets/clip-blurred.png" width="960" height="720" alt="The same picture after SilentSOS's blur: only the user's face is sharp.">
+        <span class="compare__line" aria-hidden="true"></span>
+      </div>
+      <label class="compare__control" for="compare-range">Drag to compare before and after
+        <input type="range" id="compare-range" min="0" max="100" value="50">
+      </label>
+      <figcaption class="muted small">The "after" picture was made by the app's own blur code, run on this illustration.</figcaption>
+    </figure>
+  </section>
+
+  <section class="band honest" id="limits">
+    <div class="honest__measure">
+      <h2>No accuracy claims until real trials are run.</h2>
+      <p>Test mode lets an admin label each trial as normal or staged duress, note the lighting, and run it. The app then reports four measures, each with its trial count and a 95% range.</p>
+      <dl class="measures">
+        <div><dt>Detection rate</dt><dd>Staged-duress trials that raised an alert</dd></div>
+        <div><dt>False alerts per 100 normal trials</dt><dd>Low is not an alert</dd></div>
+        <div><dt>Missed cases</dt><dd>Staged-duress trials with no alert</dd></div>
+        <div><dt>Average alert delay</dt><dd>From the end of the signal to the saved alert</dd></div>
+      </dl>
+      <p class="muted">No accuracy figures are published for SilentSOS yet. Until trials are run, the page says "No data yet".</p>
+    </div>
+    <div class="honest__limits">
+      <h2>What it can't do yet</h2>
+      <ul>
+        <li><b>A photo or video can fool it.</b> There is no liveness check, so a picture of an enrolled person could pass the face match.</li>
+        <li><b>Head tracking is approximate.</b> It uses five face points and starting thresholds that still need tuning on real people. A finer tracker was blocked by Windows security on the development laptop.</li>
+        <li><b>The secret has to stay secret.</b> Someone who knows about the signal may watch for it.</li>
+        <li><b>It only sees the camera.</b> A threat off camera produces no flag.</li>
+        <li><b>Fairness is unproven.</b> Lighting, glasses, camera angle and differences between people all matter, and a small test can't settle them.</li>
+      </ul>
+      <p>It is not a certified security product and must not be relied on in an emergency. Biometric data needs a legal review before any real use.</p>
+    </div>
+  </section>
+
+  <section class="band run" id="run">
+    <div>
+      <h2>Run it on a Windows laptop with a webcam.</h2>
+      <p>No paid services, and no internet once the models are downloaded. Built with Python, OpenCV (YuNet and SFace), FastAPI, SQLite and plain HTML, CSS and JavaScript.</p>
+      <div class="cta">
+        <a class="btn btn--solid" href="https://github.com/samrudhrao13/SilentSOS/blob/main/docs/PRD.md">Read the one-page PRD</a>
+        <a class="btn btn--line" href="https://github.com/samrudhrao13/SilentSOS#readme">README</a>
+        <a class="btn btn--line" href="https://github.com/samrudhrao13/SilentSOS/blob/main/docs/DEMO_SCRIPT.md">Demo script</a>
+      </div>
+    </div>
+<pre><code>py -3.12 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.venv\Scripts\python.exe scripts\download_models.py
+.venv\Scripts\python.exe scripts\create_staff.py
+.venv\Scripts\python.exe -m silentsos.main</code></pre>
+  </section>
+</main>
+
+<footer class="band">
+  <p class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20.6 8.6A9 9 0 1 1 9.4 9.9" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><circle cx="15.4" cy="7.2" r="2.1" fill="#ffe600"/></svg>SilentSOS</p>
+  <p>A research prototype for consenting volunteers. It is not a certified security product. The people on this page are illustrations, and the app screenshots use simulated demo data.</p>
+  <p class="contact">To know more about this project, email <a href="mailto:samrudhgrao@gmail.com">samrudhgrao@gmail.com</a></p>
+</footer>
+
+<script src="assets/js/scan.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
